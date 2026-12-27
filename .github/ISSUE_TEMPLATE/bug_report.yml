@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a bridge, note/chord display, recording or setup issue.
+body:
+  - type: markdown
+    attributes:
+      value: Do not post recovery keys, credentials, private recordings or full system logs.
+  - type: input
+    id: app_version
+    attributes:
+      label: Bridge version
+    validations:
+      required: true
+  - type: input
+    id: windows_version
+    attributes:
+      label: Windows version and build
+    validations:
+      required: true
+  - type: input
+    id: keyboard
+    attributes:
+      label: Keyboard model
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Connection or USB setup
+        - FL Studio / another MIDI app
+        - Note or chord display
+        - MIDI recording
+        - Installer
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps and actual/expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Minimal sanitized diagnostics
+      description: Include the bridge status or error text only. Remove personal paths and identifiers.

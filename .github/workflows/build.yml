@@ -1,0 +1,41 @@
+name: Build and package
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: global.json
+      - name: Test and build installer
+        shell: pwsh
+        run: ./scripts/Build.ps1 -Installer -FetchInstallerCompiler
+      - name: Create source archive
+        shell: pwsh
+        run: ./scripts/SourceArchive.ps1
+      - name: Refresh checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem artifacts -File | Where-Object Extension -In '.exe','.zip' | Sort-Object Name | ForEach-Object {
+            ((Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()) + '  ' + $_.Name
+          } | Set-Content artifacts/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: CasioMidiBridge-windows-x64
+          path: |
+            artifacts/*-Setup.exe
+            artifacts/*-win-x64.zip
+            artifacts/*-source.zip
+            artifacts/SHA256SUMS.txt
+          if-no-files-found: error

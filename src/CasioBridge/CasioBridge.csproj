@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.26100.0</SupportedOSPlatformVersion>
+    <WindowsSdkPackageVersion>10.0.26100.57</WindowsSdkPackageVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+    <CsWinRTEnabled>true</CsWinRTEnabled>
+    <CsWinRTWindowsMetadata>$(NuGetPackageRoot)microsoft.windows.sdk.net.ref\10.0.26100.57\winmd</CsWinRTWindowsMetadata>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>CasioBridge</AssemblyName>
+    <Product>Casio MIDI Bridge</Product>
+    <Description>USB MIDI bridge, note and chord display, and local MIDI recorder.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CasioMidiBridge.Core\CasioMidiBridge.Core.csproj"/>
+    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.2.0"/>
+    <PackageReference Include="Windows.Devices.Midi2" Version="0.99.107-preview.15"/>
+  </ItemGroup>
+</Project>
